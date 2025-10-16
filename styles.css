@@ -1,0 +1,524 @@
+/* ===========================
+   General Reset & Body
+=========================== */
+* {
+    margin: 5;
+    padding: 10;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f9f9f9;
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: #fff;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* ===========================
+   Navbar
+=========================== */
+.navbar {
+    background: rgba(0,0,0,0.85);
+    color: #fff;
+    padding: 0.8rem 2rem;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    backdrop-filter: blur(5px);
+}
+
+.navbar .logo {
+    height: 50px;
+    width: auto;
+    transition: transform 0.3s;
+}
+
+.navbar .logo:hover {
+    transform: scale(1.05);
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.navbar li a {
+    color: #fff;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.navbar li a:hover {
+    color: #ffd700;
+}
+
+/* Responsive navbar for small screens */
+@media (max-width: 768px) {
+    .navbar ul {
+        flex-direction: column;
+        background-color: rgba(0,0,0,0.9);
+        position: absolute;
+        top: 70px; /* height of navbar */
+        right: 0;
+        width: 200px;
+        display: none;
+        padding: 1rem;
+        border-radius: 0 0 10px 10px;
+    }
+    .navbar ul.active {
+        display: flex;
+    }
+}
+
+/* ===========================
+   Header
+=========================== */
+header {
+    position: relative;
+    text-align: center;
+    color: white;
+    padding: 8rem 2rem 6rem 2rem; /* extra top padding for sticky navbar */
+}
+
+.bg__video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.6);
+}
+
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+header button {
+    font-size: 1rem;
+}
+
+/* ===========================
+   Sections
+=========================== */
+section {
+    padding: 4rem 2rem;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+section:nth-child(even) {
+    background-color: #f0f0f0;
+}
+
+section h1 {
+    margin-bottom: 1rem;
+    font-size: 2rem;
+    color: #007bff;
+}
+
+/* ===========================
+   About Us Section
+=========================== */
+#about-us {
+    background: linear-gradient(135deg, #007bff, #00d4ff);
+    color: white;
+    border-radius: 15px;
+    padding: 6rem 2rem;
+}
+
+/* ===========================
+   Trust Section
+=========================== */
+#Trust {
+    background-color: #fff3cd;
+    border-left: 6px solid #ffc107;
+    padding: 3rem 2rem;
+    border-radius: 10px;
+}
+
+/* ===========================
+   Service & Repair Section
+=========================== */
+#Service .card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+#Service .card {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    width: 250px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#Service .card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+}
+
+#Service h2 {
+    margin-bottom: 1rem;
+}
+
+/* ===========================
+   Refurbished Section
+=========================== */
+#Refurbished {
+    background-color: #e0f7fa;
+    border-radius: 15px;
+    padding: 4rem 2rem;
+}
+
+/* ===========================
+   Compromise Section
+=========================== */
+#Compromise {
+    background-color: #e8f5e9;
+    border-radius: 15px;
+    padding: 4rem 2rem;
+}
+
+/* ===========================
+   Tips Section (Cards)
+=========================== */
+/* ===========================
+   Tips Section (Modern Style)
+=========================== */
+#Tips {
+    background: linear-gradient(135deg, #f0f8ff, #e0f7fa); /* soft gradient background */
+    padding: 4rem 2rem;
+    border-radius: 15px;
+    text-align: center;
+}
+
+#Tips h1 {
+    color: #007bff;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+#Tips .card {
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 2rem 1.5rem;
+    max-width: 700px;
+    margin: 1rem auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: left;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+#Tips .card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+#Tips .card-icon {
+    font-size: 2rem;
+    color: #007bff;
+    flex-shrink: 0;
+}
+
+#Tips ol {
+    counter-reset: tip-counter;
+}
+
+#Tips ol li {
+    position: relative;
+    padding-left: 2.5rem;
+    margin-bottom: 1.5rem;
+    list-style: none;
+}
+
+#Tips ol li::before {
+    counter-increment: tip-counter;
+    content: counter(tip-counter);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: bold;
+    color: #007bff;
+    font-size: 1.2rem;
+    background-color: #e0f7fa;
+    width: 2rem;
+    height: 2rem;
+    line-height: 2rem;
+    text-align: center;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#Tips ol li ul {
+    text-align: left;
+    margin-top: 0.5rem;
+    padding-left: 1rem;
+}
+
+@media (max-width: 768px) {
+    #Tips .card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+/* ===========================
+   Reviews Section (Cards)
+=========================== */
+#Reviews .card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+#Reviews .card {
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 2rem;
+    width: 250px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#Reviews .card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+}
+
+/* ===========================
+   Contact Section
+=========================== */
+#Contact .contact-details {
+    margin-bottom: 2rem;
+}
+
+#Contact .contact-form {
+    max-width: 600px;
+    margin: auto;
+    text-align: left;
+}
+
+#Contact input, #Contact textarea {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+#Contact input:focus, #Contact textarea:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+#Contact button {
+    width: 100%;
+}
+
+/* ===========================
+   Footer
+=========================== */
+footer {
+    background-color: #333;
+    color: #fff;
+    padding: 2rem;
+    text-align: center;
+    margin-top: 2rem;
+    border-radius: 10px 10px 0 0;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+@media (max-width: 768px) {
+    #Service .card-container, #Reviews .card-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* ===========================
+   Image Sizing (Responsive)
+=========================== */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto; /* centers images */
+    border-radius: 10px; /* optional, matches card style */
+}
+
+/* Specific section images for better control */
+#about-us img,
+#Trust img,
+#Experts img,
+#Service img,
+#Refurbished img,
+#Compromise img,
+#Tips img,
+#Reviews img,
+#Contact img {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover; /* keeps aspect ratio while filling box */
+    border-radius: 10px;
+}
+
+/* Optional: Set a max-height for hero/video section images */
+header .bg__video {
+    height: 100vh; /* full viewport height */
+    width: 100%;
+    object-fit: cover;
+}
+
+/* Optional: Limit section images to a reasonable height */
+section img {
+    max-height: 400px;
+}
+.row {
+    display: flex;
+    align-items: center; /* vertically centers content */
+    gap: 2rem; /* spacing between image and text */
+    flex-wrap: wrap; /* wraps on smaller screens */
+}
+
+.column {
+    flex: 1; /* each column takes equal space */
+    min-width: 300px; /* prevents columns from getting too small */
+}
+
+.image-column img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px; /* optional, matches style */
+}
+
+.text-column h1 {
+    color: #007bff;
+    margin-bottom: 1rem;
+}
+
+.text-column p {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.text-column button {
+    margin-top: 1rem;
+}
+
+/* Responsive adjustment for mobile */
+@media (max-width: 768px) {
+    .row {
+        flex-direction: column;
+        text-align: center;
+    }
+    .text-column button {
+        margin: 0 auto;
+    }
+}
+
+#Experts .image-column img {
+    width: 100%;
+    max-height: 400px;  /* adjust as needed */
+    object-fit: contain; /* scales entire image to fit column */
+    border-radius: 10px;
+}
+
+#Service .card {
+    width: 320px;      /* wider than before */
+    padding: 2.5rem 2rem; 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    border-radius: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#Service .card-content img {
+    width: 100%;        /* fills the new card width */
+    height: 250px;      /* taller for impact */
+    object-fit: cover;  /* crops nicely */
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+    #Service .card {
+        width: 90%;        /* nearly full width on mobile */
+        max-width: 350px;  /* limits overly wide cards */
+    }
+
+    #Service .card-content img {
+        height: 220px;     /* slightly shorter for mobile */
+    }
+}
+
+#Tips ol {
+    counter-reset: tip-counter;
+    max-width: 700px;   /* limit the width for readability */
+    margin: 2rem auto;  /* center the list */
+    padding-left: 0;    /* remove default padding */
+}
+
+.navbar .navdiv {
+    display: flex;
+    justify-content: space-between; /* pushes logo left, links right */
+    align-items: center;
+    width: 100%;
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; /* space between image and text */
+}
+
+.navbar .logo img {
+    height: 50px;  /* adjust size as needed */
+    width: auto;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+}
