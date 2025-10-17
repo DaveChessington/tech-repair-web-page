@@ -522,3 +522,71 @@ section img {
     margin: 0;
     padding: 0;
 }
+
+/* The animation definition */
+     @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* The class that applies the animation */
+    .animated-fade-in {
+      animation: fadeIn 5s forwards; /* The animation lasts 3 seconds */
+    }
+
+
+
+
+
+/* Burger button */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 2000; /* ensure above content */
+}
+
+.menu-toggle span {
+  background: #fff;
+  height: 3px;
+  width: 25px;
+  transition: all 0.3s ease;
+}
+
+/* Transform to X when active */
+.menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translateY(8px); }
+.menu-toggle.active span:nth-child(2) { opacity: 0; }
+.menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translateY(-8px); }
+
+@media(max-width:768px){
+  .menu-toggle { display: flex; }
+
+  #nav-links {
+    display: none;
+    position: absolute;
+    top: 70px; /* below navbar */
+    right: 0;
+    background: rgba(0,0,0,0.95);
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 0 0 10px 10px;
+    width: 220px;
+    z-index: 1500;
+  }
+
+  #nav-links.active { display: flex; }
+
+  #nav-links li a {
+    display: block;
+    padding: 0.5rem 0;
+  }
+}
+
+
+
